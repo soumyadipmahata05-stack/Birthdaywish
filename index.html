@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff1f5">
+  <title>Happy Birthday, Mou! ♡</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+    :root{--pink:#f7cbd8;--rose:#e98eaa;--lav:#ddd5f5;--cream:#fffaf2;--ink:#594b5b;--green:#dcebdc}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background-color:#fff8f5;background-image:radial-gradient(#e9c7d2 1px,transparent 1px);background-size:22px 22px}
+    button{font:inherit;cursor:pointer}
+    .topbar{position:fixed;z-index:5;top:12px;right:14px;display:flex;gap:8px}
+    .pill{border:1px solid #efd8df;background:#fffaf2eF;color:#72596a;border-radius:999px;padding:10px 14px;box-shadow:0 5px 20px #8c61721a}
+    .hero{min-height:100svh;display:grid;place-items:center;padding:72px 18px 42px;position:relative;overflow:hidden}
+    .hero-card{width:min(720px,100%);background:#fffaf2;border:1px solid #f0dce1;border-radius:28px;padding:clamp(26px,6vw,58px);text-align:center;box-shadow:0 18px 60px #9d6c7a20;position:relative;transform:rotate(-1deg)}
+    .tape{position:absolute;width:110px;height:28px;background:#e9dff4bb;top:-12px;left:calc(50% - 55px);transform:rotate(2deg)}
+    .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:#b17c91;font-weight:700}
+    h1,h2{font-family:'Playfair Display',serif}
+    h1{font-size:clamp(3rem,10vw,6rem);line-height:1;margin:18px 0;color:#bd718d}
+    h1 em{color:#9d8ac7}
+    .subtitle{font-size:1.05rem;line-height:1.8;max-width:480px;margin:0 auto 24px}
+    .seal{width:90px;height:90px;margin:26px auto 8px;border-radius:50%;display:grid;place-items:center;background:#f8d9e3;font-size:2.5rem;box-shadow:inset 0 0 0 7px #fff4f6}
+    .primary{border:0;background:#c7839c;color:white;padding:14px 24px;border-radius:999px;box-shadow:0 8px 18px #c7839c45;font-weight:700}
+    .primary:hover{transform:translateY(-2px)}
+    .hint{font-size:.78rem;color:#a58b9a;margin-top:14px}
+    .float{position:absolute;font-size:clamp(1.4rem,4vw,2.4rem);opacity:.7;animation:drift 5s ease-in-out infinite}
+    .f1{left:8%;top:20%}.f2{right:9%;top:25%;animation-delay:1s}.f3{left:13%;bottom:15%;animation-delay:2s}.f4{right:12%;bottom:13%;animation-delay:1.5s}
+    @keyframes drift{50%{transform:translateY(-16px) rotate(8deg)}}
+    section{padding:76px 18px}
+    .section-inner{width:min(980px,100%);margin:auto}
+    .section-title{text-align:center;font-size:clamp(2rem,5vw,3.2rem);color:#a875a0;margin:0 0 12px}
+    .section-sub{text-align:center;color:#9a8494;margin:0 auto 34px;line-height:1.7}
+    .paper{background:#fffdf8;border:1px solid #efe1dc;border-radius:12px;padding:24px;box-shadow:0 12px 30px #76586b12}
+    .memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .polaroid{background:white;padding:12px 12px 18px;box-shadow:0 8px 22px #6d50651b;transform:rotate(var(--tilt));transition:.25s}
+    .polaroid:hover{transform:rotate(0) translateY(-5px)}
+    .photo{height:210px;background:linear-gradient(145deg,#f8dce5,#e9e1f7);display:grid;place-items:center;overflow:hidden;color:#987c91;text-align:center;padding:14px}
+    .photo img{width:100%;height:100%;object-fit:cover}
+    .photo span{font-size:2.5rem;display:block;margin-bottom:8px}
+    .caption{text-align:center;font-family:'Playfair Display',serif;font-style:italic;padding-top:13px}
+    .letter{max-width:700px;margin:auto;line-height:1.95;font-size:1.02rem;position:relative}
+    .letter:before{content:'♡';position:absolute;right:20px;top:8px;color:#e8b5c6;font-size:2rem}
+    .letter p{margin:0 0 15px}
+    .sign{font-family:'Playfair Display',serif;font-style:italic;color:#b87591;font-size:1.35rem;text-align:right;margin-top:22px}
+    .cake-wrap{text-align:center}
+    .cake{font-size:6rem;filter:drop-shadow(0 8px 8px #b17a8b30);animation:bob 2s ease-in-out infinite}
+    @keyframes bob{50%{transform:translateY(-8px)}}
+    .wish{max-width:600px;margin:20px auto 0;line-height:1.8}
+    footer{text-align:center;padding:32px 15px 45px;color:#a48c9a;font-size:.85rem}
+    .confetti{position:fixed;top:-20px;z-index:10;pointer-events:none;animation:fall 3.8s linear forwards}
+    @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+    @media(max-width:680px){.memory-grid{grid-template-columns:1fr;max-width:340px;margin:auto}.photo{height:240px}.hero-card{transform:none}.topbar{top:8px;right:8px}}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <button class="pill" id="musicBtn" aria-pressed="false">♫ Play music</button>
+  </div>
+
+  <header class="hero" id="home">
+    <span class="float f1">♡</span><span class="float f2">✿</span>
+    <span class="float f3">✧</span><span class="float f4">♡</span>
+    <div class="hero-card">
+      <div class="tape"></div>
+      <div class="eyebrow">a little surprise, made with love</div>
+      <div class="seal">🎀</div>
+      <h1>Happy Birthday,<br><em>Mou!</em></h1>
+      <p class="subtitle">For someone who makes ordinary days feel a little more special. Today, this tiny corner of the internet is all yours. ♡</p>
+      <button class="primary" id="openBtn">Open your surprise ✨</button>
+      <div class="hint">Best opened with a smile (and sound on, if you like).</div>
+    </div>
+  </header>
+
+  <main id="surprise" hidden>
+    <section>
+      <div class="section-inner">
+        <h2 class="section-title">A page full of little joys</h2>
+        <p class="section-sub">A few sweet words for a person who deserves a lovely day.</p>
+        <div class="paper letter">
+          <p>Dear Mou,</p>
+          <p>First of all, <strong>Happy Birthday, Mou.</strong> ♡ I hope today brings you the kind of happiness, peace and warmth that you truly deserve. May the year ahead be full of beautiful moments, exciting beginnings and little reasons to smile every single day.</p>
+          <p>There is something I want to say honestly, too. I know that some of your expectations from me have not been fulfilled, and I am genuinely sorry for that. I am sorry for the times I disappointed you, for the things I could have done better, and for the moments when my actions did not make you feel as valued or understood as you should have.</p>
+          <p>I don't want to hide behind excuses or make this about my intentions. What matters is how things made you feel, and I am sorry that I fell short. You deserved better in those moments. I can't change what has already happened, but I can acknowledge it sincerely and try to do better through my actions, not just words.</p>
+          <p>I love you so, so much. You mean more to me than I can properly put into words. I am not saying this to ask you to forget anything, forgive me today, or feel any pressure. I just want you to know how deeply special you are to me, and how sorry I am that I haven't always shown it in the way you needed.</p>
+          <p>On your birthday, I wish you genuine happiness, a peaceful heart, good health, and all the love and care you deserve. I hope you get to feel celebrated today. Keep smiling, keep dreaming, and never doubt that you deserve wonderful things.</p>
+          <p><strong>Happy Birthday once again, Mou. I am truly sorry, and I love you. ♡</strong></p>
+          <div class="sign">With all my love and a sincere apology, ♡</div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background:#f8edf4b8">
+      <div class="section-inner">
+        <h2 class="section-title">Little memory corner</h2>
+        <p class="section-sub">Replace these sample cards with your favourite photos of Mou or your memories together.</p>
+        <div class="memory-grid">
+          <div class="polaroid" style="--tilt:-3deg"><div class="photo"><div><span>📷</span>Add your first photo</div></div><div class="caption">A lovely moment</div></div>
+          <div class="polaroid" style="--tilt:2deg"><div class="photo"><div><span>🌷</span>Add another photo</div></div><div class="caption">A smile to remember</div></div>
+          <div class="polaroid" style="--tilt:-1deg"><div class="photo"><div><span>✨</span>Add one more photo</div></div><div class="caption">One for the memories</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner cake-wrap">
+        <h2 class="section-title">Make a birthday wish!</h2>
+        <p class="section-sub">A little candle-light moment, just for you.</p>
+        <div class="cake" id="cake">🎂</div>
+        <button class="primary" id="wishBtn">Send a shower of wishes 🎉</button>
+        <p class="wish" id="wishText">May this year be gentle with you, generous with happiness, and full of beautiful beginnings. Happy Birthday, Mou! ♡</p>
+      </div>
+    </section>
+  </main>
+  <footer>Made especially for Mou · with warm wishes and a little sparkle ♡</footer>
+
+<script>
+  const openBtn = document.getElementById('openBtn');
+  const surprise = document.getElementById('surprise');
+  openBtn.addEventListener('click', () => {
+    surprise.hidden = false;
+    surprise.scrollIntoView({behavior:'smooth'});
+    burst(65);
+  });
+
+  function burst(count=45){
+    const pieces=['♡','✿','✦','🎀','✨','💗'];
+    for(let i=0;i<count;i++){
+      const el=document.createElement('span');
+      el.className='confetti';
+      el.textContent=pieces[Math.floor(Math.random()*pieces.length)];
+      el.style.left=Math.random()*100+'vw';
+      el.style.fontSize=(12+Math.random()*20)+'px';
+      el.style.animationDuration=(2.5+Math.random()*2.5)+'s';
+      el.style.animationDelay=(Math.random()*.5)+'s';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),5500);
+    }
+  }
+  document.getElementById('wishBtn').addEventListener('click',()=>burst(100));
+
+  // Original, gentle synthesized melody: no external music file or copyrighted recording.
+  let audioCtx=null, playing=false, timer=null, noteIndex=0;
+  const musicBtn=document.getElementById('musicBtn');
+  const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];
+  function playNote(freq, start){
+    const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+    osc.type='sine'; osc.frequency.value=freq;
+    gain.gain.setValueAtTime(0.0001,start);
+    gain.gain.exponentialRampToValueAtTime(0.045,start+0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001,start+0.65);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(start); osc.stop(start+0.7);
+  }
+  async function startMusic(){
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    await audioCtx.resume(); playing=true; musicBtn.textContent='♫ Pause music'; musicBtn.setAttribute('aria-pressed','true');
+    const playLoop=()=>{if(!playing)return; playNote(melody[noteIndex%melody.length],audioCtx.currentTime); noteIndex++; timer=setTimeout(playLoop,430)};
+    playLoop();
+  }
+  function stopMusic(){playing=false;clearTimeout(timer);musicBtn.textContent='♫ Play music';musicBtn.setAttribute('aria-pressed','false')}
+  musicBtn.addEventListener('click',()=>playing?stopMusic():startMusic());
+</script>
+</body>
+</html>
