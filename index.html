@@ -57,7 +57,7 @@
 </head>
 <body>
   <div class="topbar">
-    <button class="pill" id="musicBtn" aria-pressed="false">♫ Play music</button>
+    <audio id="bgMusic" src="WhatsApp%20Audio%202026-12-28%20at%204.00.08%20PM.mpeg" loop preload="auto"></audio>
   </div>
 
   <header class="hero" id="home">
@@ -115,53 +115,59 @@
     </section>
   </main>
   <footer>Made especially for Mou · with warm wishes and a little sparkle ♡</footer>
-
-<script>
+  <script>
   const openBtn = document.getElementById('openBtn');
   const surprise = document.getElementById('surprise');
+  const bgMusic = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('musicBtn');
+  let playing = false, autoStarted = false;
+
+  function syncUI(on) {
+    playing = on;
+    musicBtn.textContent = on ? '♫ Pause music' : '♫ Play music';
+    musicBtn.setAttribute('aria-pressed', String(on));
+  }
+  async function startMusic() {
+    if (playing) return;
+    try { await bgMusic.play(); autoStarted = true; syncUI(true); } catch (_) {}
+  }
+  function stopMusic() { bgMusic.pause(); syncUI(false); }
+
   openBtn.addEventListener('click', () => {
     surprise.hidden = false;
-    surprise.scrollIntoView({behavior:'smooth'});
+    surprise.scrollIntoView({ behavior: 'smooth' });
     burst(65);
+    startMusic();
   });
-
-  function burst(count=45){
-    const pieces=['♡','✿','✦','🎀','✨','💗'];
-    for(let i=0;i<count;i++){
-      const el=document.createElement('span');
-      el.className='confetti';
-      el.textContent=pieces[Math.floor(Math.random()*pieces.length)];
-      el.style.left=Math.random()*100+'vw';
-      el.style.fontSize=(12+Math.random()*20)+'px';
-      el.style.animationDuration=(2.5+Math.random()*2.5)+'s';
-      el.style.animationDelay=(Math.random()*.5)+'s';
+  function burst(count = 45) {
+    const pieces = ['♡', '✿', '✦', '🎀', '✨', '💗'];
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('span');
+      el.className = 'confetti';
+      el.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (12 + Math.random() * 20) + 'px';
+      el.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+      el.style.animationDelay = (Math.random() * 0.5) + 's';
       document.body.appendChild(el);
-      setTimeout(()=>el.remove(),5500);
+      setTimeout(() => el.remove(), 5500);
     }
   }
-  document.getElementById('wishBtn').addEventListener('click',()=>burst(100));
+  document.getElementById('wishBtn').addEventListener('click', () => burst(100));
 
-  // Original, gentle synthesized melody: no external music file or copyrighted recording.
-  let audioCtx=null, playing=false, timer=null, noteIndex=0;
-  const musicBtn=document.getElementById('musicBtn');
-  const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];
-  function playNote(freq, start){
-    const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
-    osc.type='sine'; osc.frequency.value=freq;
-    gain.gain.setValueAtTime(0.0001,start);
-    gain.gain.exponentialRampToValueAtTime(0.045,start+0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0001,start+0.65);
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start(start); osc.stop(start+0.7);
-  }
-  async function startMusic(){
-    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-    await audioCtx.resume(); playing=true; musicBtn.textContent='♫ Pause music'; musicBtn.setAttribute('aria-pressed','true');
-    const playLoop=()=>{if(!playing)return; playNote(melody[noteIndex%melody.length],audioCtx.currentTime); noteIndex++; timer=setTimeout(playLoop,430)};
-    playLoop();
-  }
-  function stopMusic(){playing=false;clearTimeout(timer);musicBtn.textContent='♫ Play music';musicBtn.setAttribute('aria-pressed','false')}
-  musicBtn.addEventListener('click',()=>playing?stopMusic():startMusic());
+  startMusic();
+  const unlockOnce = () => {
+    if (!autoStarted) startMusic();
+    window.removeEventListener('pointerdown', unlockOnce);
+    window.removeEventListener('keydown', unlockOnce);
+  };
+  window.addEventListener('pointerdown', unlockOnce, { once: true });
+  window.addEventListener('keydown', unlockOnce, { once: true });
+
+  musicBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playing ? stopMusic() : startMusic();
+  });
 </script>
 </body>
 </html>
